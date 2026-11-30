@@ -1,0 +1,37 @@
+[
+  {
+    "id": "nav-home",
+    "label": "Home",
+    "href": "/",
+    "visible": true,
+    "new_tab": false
+  },
+  {
+    "id": "nav-about",
+    "label": "About",
+    "href": "/about.html",
+    "visible": true,
+    "new_tab": false
+  },
+  {
+    "id": "nav-recipes",
+    "label": "Recipes",
+    "href": "/recipes.html",
+    "visible": true,
+    "new_tab": false
+  },
+  {
+    "id": "nav-directory",
+    "label": "Directory",
+    "href": "/directory.html",
+    "visible": false,
+    "new_tab": false
+  },
+  {
+    "id": "nav-contact",
+    "label": "Contact",
+    "href": "/contact.html",
+    "visible": true,
+    "new_tab": false
+  }
+]

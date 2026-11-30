@@ -4,21 +4,13 @@ Marketing site for Wellness Without Limits, a community-led wellness movement ("
 
 ## Current state
 
-Plain static site. No build step, no framework, no backend.
+Static pages in `public/` + Netlify Functions (`netlify/functions/`) + Netlify Blobs storage. Admin panel at `/admin` (vanilla JS, no build step). See README.md for setup and layout.
 
-```
-index.html            Home: hero, pillars marquee, about, CTA band, articles ("Learn from the experts" + "Latest conversations"), recipe row, footer
-about.html            Mission, values, 12 focus areas, how we do it, team (founder names are [placeholders])
-recipes.html          Featured recipe + filterable grid (vanilla JS, data-filter / data-cat)
-recipe-*.html         6 recipe pages, one per recipe, same template (hero, method, ingredients card, tip, more recipes)
-contact.html          Topics + contact form (front-end only; see below)
-images/               All images. Photos named wwl-<number>.jpg are the client's event photography
-content/recipes.json  All recipe content as data (source of truth for the 6 recipe pages)
-content/posts.json    The 6 articles shown on the homepage. Titles only: body, date are null. No post pages exist yet
-docs/brand-strategy.txt  Client's brand strategy (tone, values, pillars, audience). Read it before writing copy
-```
-
-Every page repeats the same nav, footer and `<style>` block inline. Styles are inline `style=""` attributes, with a small shared `<style>` in each `<head>` for responsive rules (attribute selectors like `[style*="grid-template-columns: repeat(3"]`). If you move to templates, keep the visual output identical.
+- Content (posts, recipes, directory, nav) lives in Blobs store `content`, one JSON document per collection. It's seeded from `public/content/*.json` on first read. Messages are one blob each in store `messages`. Uploads in store `media`, served at `/media/<key>`.
+- `public/js/site.js` renders live content into elements marked `data-wwl-render` and rebuilds menus marked `data-wwl-nav` / `data-wwl-footer-nav`. Static markup is the fallback, so keep it in sync with the look.
+- `recipe.html` and `post.html` are templates served at `/recipes/:slug` and `/posts/:slug` (rewrites in netlify.toml). Use absolute paths (`/images/...`) in them.
+- Validation for every field is in `netlify/lib/schema.mjs`. Add new fields there, in the admin form (`TYPES` in admin.js) and in the renderer.
+- Auth is a single shared `ADMIN_PASSWORD` env var. Per-person logins would be the next step if the team grows.
 
 ## Design system (match it exactly in the dashboard)
 
@@ -29,37 +21,17 @@ Every page repeats the same nav, footer and `<style>` block inline. Styles are i
 - Radii 12–18px on cards, pill buttons `999px`, 44px minimum touch targets
 - Tone of copy: warm, plain, no jargon, short lines. "Connection before correction." No stigma or fear language
 
-## Task: admin dashboard
+## Backend decision
 
-Build an admin area where Miguel (and later the WWL team) can:
-
-1. **Posts**: create, edit, publish/unpublish, delete articles. Fields: title, slug, tag (Health, Movement, Mind, Nutrition), author, date, cover image + alt text, excerpt, body (rich text or markdown), featured flag (homepage feature cards vs "Latest" list). Posts also need a public **post page template** (like the recipe pages) and the homepage article sections should read from the data.
-2. **Recipes**: same CRUD for recipes using the shape in `content/recipes.json` (title, slug, category Breakfast/Mains/Snacks/Drinks, image or tile tone, time, yield, intro, ingredients list, method steps, tip, featured). `recipes.html`, the recipe pages and the homepage recipe row should all render from the data, so adding a recipe in the dashboard puts it on the site.
-3. **Messages**: an inbox for the contact form. List, read, mark read/unread, archive, delete, filter by topic (Joining the community, Partnerships & workplace wellness, Expert voices, Sharing my story, Something else). The form in `contact.html` currently only shows a thank-you; it has a `data-endpoint` hook ready.
-
-Requirements:
-- Login required. Only admins see the dashboard. Never expose write keys in public pages.
-- Image upload for post covers and recipe photos.
-- Dashboard uses the same look as the site (colours/fonts above). Works on a phone.
-- Public pages stay fast and keep their current look.
-
-## Open decision: ask Miguel before building
-
-The backend is not chosen yet. Present the options briefly and let him pick:
-- **Supabase** (Postgres + auth + storage, free tier): keeps this static site, adds `admin/` pages. Good fit for this repo as-is.
-- **Wix** (CMS collections + forms inbox): Miguel has shipped a client site this way before (Claude designs moved into Wix). Built-in admin, but the site gets rebuilt in Wix.
-- **WordPress**: custom theme with post types for Recipes, built-in admin, a forms plugin for messages.
-- A static-site CMS (e.g. Decap) is fine for posts/recipes but needs a separate service for messages.
-
-Also confirm where the site will be hosted, since that affects the choice.
+Netlify-only (Functions + Blobs) was chosen with Miguel on 2026-11-30, since the site is already hosted on Netlify. Supabase, Wix and WordPress were considered.
 
 ## Known gaps (don't invent content to fill these; ask)
 
 - Founder names, roles and bio on About ([bracketed] placeholders)
 - Contact email/phone/location (removed from the page for now)
-- Article bodies and dates
+- Article bodies and dates (the six seeded posts have none; their pages show a "coming soon" note)
 - Social links are `#`. The brand doc lists Instagram, Facebook, LinkedIn, YouTube; the site icons show Twitter, Facebook, YouTube
 - Brand doc asks for warm autumn tones (burnt orange, gold); the site is mint/teal. Don't change the palette unless asked
-- A Directory page exists in the design but is hidden; it's not in this export
+- The Directory page (`directory.html`) was rebuilt from the site's patterns since the original design wasn't in the export. Its copy and layout should be checked against the original design. It's hidden from the menu until switched on in Admin → Navigation
 - recipes.html and every recipe-*.html page still have a "Share a recipe / Submit a recipe" band pointing to contact.html, though recipes were removed as a contact topic. Owner hasn't decided whether to keep it
 - Image files `news-sleep.jpg` and `news-strength.jpg` have misleading names (see content/posts.json for which article uses which)

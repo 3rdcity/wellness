@@ -1,62 +1,92 @@
 [
   {
+    "id": "post-burnout-quiet-signs",
     "slug": "burnout-quiet-signs",
     "title": "Burnout: The Quiet Signs and What to Do About Them",
     "tag": "Mind",
     "author": "WWL Team",
     "date": null,
-    "image": "images/article-fitness.jpg",
-    "placement": "homepage feature card",
-    "body": null
+    "image": "/images/article-fitness.jpg",
+    "image_alt": "Woman training in a gym",
+    "excerpt": "",
+    "body": "",
+    "featured": true,
+    "status": "published",
+    "order": 0
   },
   {
+    "id": "post-world-aids-day-know-your-status",
     "slug": "world-aids-day-know-your-status",
     "title": "World AIDS Day: Know Your Status, Without Shame",
     "tag": "Health",
     "author": "WWL Team",
     "date": null,
-    "image": "images/article-health.jpg",
-    "placement": "homepage feature card",
-    "body": null
+    "image": "/images/article-health.jpg",
+    "image_alt": "Person stirring a green smoothie",
+    "excerpt": "",
+    "body": "",
+    "featured": true,
+    "status": "published",
+    "order": 1
   },
   {
+    "id": "post-micro-movement-moments",
     "slug": "micro-movement-moments",
     "title": "Micro Movement Moments for Busy Days",
     "tag": "Movement",
     "author": "WWL Team",
     "date": null,
-    "image": "images/news-energy.jpg",
-    "placement": "homepage latest list",
-    "body": null
+    "image": "/images/news-energy.jpg",
+    "image_alt": "",
+    "excerpt": "",
+    "body": "",
+    "featured": false,
+    "status": "published",
+    "order": 2
   },
   {
+    "id": "post-mens-mental-health-uncle-o",
     "slug": "mens-mental-health-uncle-o",
     "title": "Men's Mental Health: Talking It Through with Uncle O",
     "tag": "Mind",
     "author": "Uncle O",
     "date": null,
-    "image": "images/wwl-9.jpg",
-    "placement": "homepage latest list",
-    "body": null
+    "image": "/images/wwl-9.jpg",
+    "image_alt": "",
+    "excerpt": "",
+    "body": "",
+    "featured": false,
+    "status": "published",
+    "order": 3
   },
   {
+    "id": "post-boundaries-holidays",
     "slug": "boundaries-holidays",
     "title": "Boundaries and Emotional Safety Over the Holidays",
     "tag": "Mind",
     "author": "WWL Team",
     "date": null,
-    "image": "images/news-sleep.jpg",
-    "placement": "homepage latest list",
-    "body": null
+    "image": "/images/news-sleep.jpg",
+    "image_alt": "",
+    "excerpt": "",
+    "body": "",
+    "featured": false,
+    "status": "published",
+    "order": 4
   },
   {
+    "id": "post-rest-is-not-a-reward",
     "slug": "rest-is-not-a-reward",
     "title": "Rest Is Not a Reward: Building Real Recovery",
     "tag": "Health",
     "author": "WWL Team",
     "date": null,
-    "image": "images/news-strength.jpg",
-    "placement": "homepage latest list",
-    "body": null
+    "image": "/images/news-strength.jpg",
+    "image_alt": "",
+    "excerpt": "",
+    "body": "",
+    "featured": false,
+    "status": "published",
+    "order": 5
   }
 ]

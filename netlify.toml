@@ -1,0 +1,62 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Recipe and post pages are one template each, filled from the content API.
+[[redirects]]
+  from = "/recipes/:slug"
+  to = "/recipe.html"
+  status = 200
+
+[[redirects]]
+  from = "/posts/:slug"
+  to = "/post.html"
+  status = 200
+
+# Old one-file-per-recipe URLs from the original export.
+[[redirects]]
+  from = "/recipe-beef-cashew-salad.html"
+  to = "/recipes/beef-cashew-salad"
+  status = 301
+[[redirects]]
+  from = "/recipe-chewy-oat-cookies.html"
+  to = "/recipes/chewy-oat-cookies"
+  status = 301
+[[redirects]]
+  from = "/recipe-grilled-chop-roast-apple.html"
+  to = "/recipes/grilled-chop-roast-apple"
+  status = 301
+[[redirects]]
+  from = "/recipe-overnight-oats.html"
+  to = "/recipes/overnight-oats"
+  status = 301
+[[redirects]]
+  from = "/recipe-ginger-lemon-mint-tea.html"
+  to = "/recipes/ginger-lemon-mint-tea"
+  status = 301
+[[redirects]]
+  from = "/recipe-roasted-spiced-chickpeas.html"
+  to = "/recipes/roasted-spiced-chickpeas"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-cache"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

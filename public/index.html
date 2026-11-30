@@ -47,7 +47,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
   <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.65) 100%)"></div>
   <nav style="position: relative; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 26px 5%">
     <a href="#" aria-label="Wellness Without Limits home" style="display: flex; align-items: center"><img src="images/logo.png" alt="Wellness Without Limits" style="height: 46px; width: auto; display: block"></a>
-    <div style="display: flex; gap: 28px; background: #fff; border-radius: 999px; padding: 18px 56px; font-size: 16px; font-weight: 500">
+    <div style="display: flex; gap: 28px; background: #fff; border-radius: 999px; padding: 18px 56px; font-size: 16px; font-weight: 500" data-wwl-nav>
       <a href="index.html" style="color: #0E7C7B; font-weight: 700" aria-current="page">Home</a><a href="about.html">About</a><a href="recipes.html">Recipes</a><a href="contact.html">Contact</a>
     </div>
     <div style="display: flex; gap: 10px">
@@ -124,21 +124,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
         <button style="border: 0; background: #2E3A38; color: #fff; font: 600 10px Inter, sans-serif; letter-spacing: 0.06em; padding: 6px 12px; cursor: pointer">MIND</button>
         <button style="border: 0; background: #2E3A38; color: #fff; font: 600 10px Inter, sans-serif; letter-spacing: 0.06em; padding: 6px 12px; cursor: pointer">NUTRITION</button>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
-        <a href="#" style="position: relative; height: 480px; background: #111; display: block; overflow: hidden">
+      <div data-wwl-render="home-features" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <a href="/posts/burnout-quiet-signs" style="position: relative; height: 480px; background: #111; display: block; overflow: hidden">
           <img src="images/article-fitness.jpg" alt="Woman training in a gym" style="width: 100%; height: 72%; object-fit: cover; display: block">
           <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #fff; display: flex; flex-direction: column; gap: 10px">
             <span style="align-self: flex-start; background: rgba(255,255,255,0.18); font-size: 10px; letter-spacing: 0.06em; padding: 4px 8px">MIND</span>
             <span style="font-size: 17px; font-weight: 600; line-height: 1.35">Burnout: The Quiet Signs and What to Do About Them</span>
-            <span style="font-size: 12px; opacity: 0.85">WWL Team · [Date]</span>
+            <span style="font-size: 12px; opacity: 0.85">WWL Team</span>
           </div>
         </a>
-        <a href="#" style="position: relative; height: 480px; background: #2A241C; display: block; overflow: hidden">
+        <a href="/posts/world-aids-day-know-your-status" style="position: relative; height: 480px; background: #2A241C; display: block; overflow: hidden">
           <img src="images/article-health.jpg" alt="Person stirring a green smoothie" style="width: 100%; height: 72%; object-fit: cover; display: block">
           <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #fff; display: flex; flex-direction: column; gap: 10px">
             <span style="align-self: flex-start; background: rgba(255,255,255,0.18); font-size: 10px; letter-spacing: 0.06em; padding: 4px 8px">HEALTH</span>
             <span style="font-size: 17px; font-weight: 600; line-height: 1.35">World AIDS Day: Know Your Status, Without Shame</span>
-            <span style="font-size: 12px; opacity: 0.85">WWL Team · [Date]</span>
+            <span style="font-size: 12px; opacity: 0.85">WWL Team</span>
           </div>
         </a>
       </div>
@@ -147,11 +147,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
       <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 28px">
         <h3 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: 0.02em; color: #111">LATEST CONVERSATIONS</h3><span style="flex-grow: 1; height: 2px; background: #3FA796"></span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 24px">
-        <a href="#" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/news-energy.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Micro Movement Moments for Busy Days</span><span style="font-size: 14px; color: #5F6B68">WWL Team | [Date]</span></span></a>
-        <a href="#" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/wwl-9.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Men's Mental Health: Talking It Through with Uncle O</span><span style="font-size: 14px; color: #5F6B68">Uncle O | [Date]</span></span></a>
-        <a href="#" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/news-sleep.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Boundaries and Emotional Safety Over the Holidays</span><span style="font-size: 14px; color: #5F6B68">WWL Team | [Date]</span></span></a>
-        <a href="#" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/news-strength.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Rest Is Not a Reward: Building Real Recovery</span><span style="font-size: 14px; color: #5F6B68">WWL Team | [Date]</span></span></a>
+      <div data-wwl-render="home-latest" style="display: flex; flex-direction: column; gap: 24px">
+        <a href="/posts/micro-movement-moments" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/news-energy.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Micro Movement Moments for Busy Days</span><span style="font-size: 14px; color: #5F6B68">WWL Team</span></span></a>
+        <a href="/posts/mens-mental-health-uncle-o" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/wwl-9.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Men's Mental Health: Talking It Through with Uncle O</span><span style="font-size: 14px; color: #5F6B68">Uncle O</span></span></a>
+        <a href="/posts/boundaries-holidays" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/news-sleep.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Boundaries and Emotional Safety Over the Holidays</span><span style="font-size: 14px; color: #5F6B68">WWL Team</span></span></a>
+        <a href="/posts/rest-is-not-a-reward" style="display: flex; gap: 20px; align-items: flex-start"><img src="images/news-strength.jpg" alt="" style="width: 140px; height: 110px; object-fit: cover; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 500; line-height: 1.35">Rest Is Not a Reward: Building Real Recovery</span><span style="font-size: 14px; color: #5F6B68">WWL Team</span></span></a>
       </div>
     </div>
   </div>
@@ -164,11 +164,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
     <div style="font-size: 20px; padding-left: 8px; letter-spacing: 0.02em">EVERYDAY FUEL</div>
     <h2 style="margin: 18px 0 48px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 56px; color: #111">RECOMMENDED RECIPES</h2>
   </div>
-  <div style="display: flex; gap: 40px; overflow-x: auto; padding: 0 max(24px, calc((100% - 1132px) / 2))">
-    <a href="recipe-beef-cashew-salad.html" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><img src="images/recipe-beef-salad.jpg" alt="Seared beef salad with chilli and cashews" style="width: 340px; height: 330px; object-fit: cover; border-radius: 12px; display: block"><span style="font-size: 16px; font-weight: 600">Seared Beef &amp; Cashew Salad</span></a>
-    <a href="recipe-chewy-oat-cookies.html" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><img src="images/recipe-oat-cookies.jpg" alt="Oat cookies in a bowl" style="width: 340px; height: 330px; object-fit: cover; border-radius: 12px; display: block"><span style="font-size: 16px; font-weight: 600">Chewy Oat Cookies</span></a>
-    <a href="recipe-grilled-chop-roast-apple.html" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><img src="images/recipe-chop.jpg" alt="Grilled pork chop with roast apple" style="width: 340px; height: 330px; object-fit: cover; border-radius: 12px; display: block"><span style="font-size: 16px; font-weight: 600">Grilled Chop with Roast Apple</span></a>
-    <a href="recipe-overnight-oats.html" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><div style="width: 340px; height: 330px; border-radius: 12px; background: #F3DDB8; color: #1E2B2A; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #7A4A12">BREAKFAST</span><img src="images/logo-mark.png" alt="" aria-hidden="true" style="width: 44px; height: 44px; object-fit: contain; display: block"></div><span style="font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 0.95; letter-spacing: 0.01em">Overnight Oats with Banana &amp; Peanut Butter</span></div><span style="font-size: 16px; font-weight: 600">Overnight Oats with Banana &amp; Peanut Butter</span></a>
+  <div data-wwl-render="home-recipes" style="display: flex; gap: 40px; overflow-x: auto; padding: 0 max(24px, calc((100% - 1132px) / 2))">
+    <a href="/recipes/beef-cashew-salad" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><img src="images/recipe-beef-salad.jpg" alt="Seared beef salad with chilli and cashews" style="width: 340px; height: 330px; object-fit: cover; border-radius: 12px; display: block"><span style="font-size: 16px; font-weight: 600">Seared Beef &amp; Cashew Salad</span></a>
+    <a href="/recipes/chewy-oat-cookies" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><img src="images/recipe-oat-cookies.jpg" alt="Oat cookies in a bowl" style="width: 340px; height: 330px; object-fit: cover; border-radius: 12px; display: block"><span style="font-size: 16px; font-weight: 600">Chewy Oat Cookies</span></a>
+    <a href="/recipes/grilled-chop-roast-apple" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><img src="images/recipe-chop.jpg" alt="Grilled pork chop with roast apple" style="width: 340px; height: 330px; object-fit: cover; border-radius: 12px; display: block"><span style="font-size: 16px; font-weight: 600">Grilled Chop with Roast Apple</span></a>
+    <a href="/recipes/overnight-oats" style="flex: 0 0 340px; display: flex; flex-direction: column; gap: 14px"><div style="width: 340px; height: 330px; border-radius: 12px; background: #F3DDB8; color: #1E2B2A; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden"><div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: #7A4A12">BREAKFAST</span><img src="images/logo-mark.png" alt="" aria-hidden="true" style="width: 44px; height: 44px; object-fit: contain; display: block"></div><span style="font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 0.95; letter-spacing: 0.01em">Overnight Oats with Banana &amp; Peanut Butter</span></div><span style="font-size: 16px; font-weight: 600">Overnight Oats with Banana &amp; Peanut Butter</span></a>
   </div>
 </section>
 
@@ -194,7 +194,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
         </div>
       </div>
       <div style="flex: 1 1 400px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; font-size: 13px">
-        <div style="display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 18px">QUICK LINK</h3><a href="index.html">Home</a><a href="about.html">About</a><a href="recipes.html">Recipes</a><a href="contact.html">Contact</a></div>
+        <div data-wwl-footer-nav style="display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 18px">QUICK LINK</h3><a href="index.html">Home</a><a href="about.html">About</a><a href="recipes.html">Recipes</a><a href="contact.html">Contact</a></div>
         <div style="display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 18px">SUPPORT</h3><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a><a href="contact.html">Contact Us</a><a href="#">Help Center</a></div>
         <div style="display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 800; font-size: 18px">COMMUNITY</h3><a href="#">Community Forum</a><a href="#">Member Stories</a><a href="contact.html">Join the Community</a><a href="#">Photo Gallery</a></div>
       </div>
@@ -211,5 +211,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
 </footer>
 </div>
 
+<script src="/js/site.js" defer></script>
 </body>
 </html>

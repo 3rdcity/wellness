@@ -1,11 +1,12 @@
 [
   {
+    "id": "recipe-beef-cashew-salad",
     "slug": "beef-cashew-salad",
     "title": "Seared Beef & Cashew Salad",
     "category": "Mains",
-    "image": "images/recipe-beef-salad.jpg",
+    "image": "/images/recipe-beef-salad.jpg",
     "image_alt": "Seared beef salad with chilli and cashews",
-    "card_style": null,
+    "tone": "",
     "time": "25 min",
     "yield": "Serves 4",
     "intro": "Fresh, crunchy and full of flavour. A lighter main that still feels like a proper meal.",
@@ -28,15 +29,18 @@
     ],
     "tip": "No rump? Thinly sliced chicken breast works too. Just make sure it's cooked all the way through.",
     "featured": false,
-    "page": "recipe-beef-cashew-salad.html"
+    "homepage": true,
+    "status": "published",
+    "order": 0
   },
   {
+    "id": "recipe-chewy-oat-cookies",
     "slug": "chewy-oat-cookies",
     "title": "Chewy Oat Cookies",
     "category": "Snacks",
-    "image": "images/recipe-oat-cookies.jpg",
+    "image": "/images/recipe-oat-cookies.jpg",
     "image_alt": "Oat cookies in a bowl",
-    "card_style": null,
+    "tone": "",
     "time": "30 min",
     "yield": "Makes about 16",
     "intro": "Soft in the middle, golden at the edges. Good with tea, better shared.",
@@ -60,15 +64,18 @@
     ],
     "tip": "Keep them in an airtight tin for up to five days. Swap the raisins for chopped nuts or other dried fruit.",
     "featured": false,
-    "page": "recipe-chewy-oat-cookies.html"
+    "homepage": true,
+    "status": "published",
+    "order": 1
   },
   {
+    "id": "recipe-grilled-chop-roast-apple",
     "slug": "grilled-chop-roast-apple",
     "title": "Grilled Chop with Roast Apple",
     "category": "Mains",
-    "image": "images/recipe-chop.jpg",
+    "image": "/images/recipe-chop.jpg",
     "image_alt": "Grilled pork chop with roast apple",
-    "card_style": null,
+    "tone": "",
     "time": "40 min",
     "yield": "Serves 4",
     "intro": "A Sunday-dinner favourite that doesn't need a Sunday budget. Sweet roast apple, a well-seasoned chop and greens on the side.",
@@ -90,15 +97,18 @@
     ],
     "tip": "No pork? Use chicken thighs and roast them with the apples for 35–40 minutes, until cooked through.",
     "featured": true,
-    "page": "recipe-grilled-chop-roast-apple.html"
+    "homepage": true,
+    "status": "published",
+    "order": 2
   },
   {
+    "id": "recipe-overnight-oats",
     "slug": "overnight-oats",
     "title": "Overnight Oats with Banana & Peanut Butter",
     "category": "Breakfast",
-    "image": null,
-    "image_alt": null,
-    "card_style": "light",
+    "image": "",
+    "image_alt": "",
+    "tone": "light",
     "time": "5 min + overnight",
     "yield": "Serves 2",
     "intro": "Make it the night before and breakfast is waiting for you. Filling, cheap and no cooking at all.",
@@ -119,15 +129,18 @@
     ],
     "tip": "Make two or three jars at once for grab-and-go breakfasts. They keep in the fridge for up to two days.",
     "featured": false,
-    "page": "recipe-overnight-oats.html"
+    "homepage": true,
+    "status": "published",
+    "order": 3
   },
   {
+    "id": "recipe-ginger-lemon-mint-tea",
     "slug": "ginger-lemon-mint-tea",
     "title": "Ginger, Lemon & Mint Tea",
     "category": "Drinks",
-    "image": null,
-    "image_alt": null,
-    "card_style": "teal",
+    "image": "",
+    "image_alt": "",
+    "tone": "teal",
     "time": "10 min",
     "yield": "Serves 4",
     "intro": "Warming when it is cold, refreshing over ice when it is hot. A good swap for another fizzy drink.",
@@ -146,15 +159,18 @@
     ],
     "tip": "Make a big jug and keep it in the fridge for up to three days.",
     "featured": false,
-    "page": "recipe-ginger-lemon-mint-tea.html"
+    "homepage": false,
+    "status": "published",
+    "order": 4
   },
   {
+    "id": "recipe-roasted-spiced-chickpeas",
     "slug": "roasted-spiced-chickpeas",
     "title": "Roasted Spiced Chickpeas",
     "category": "Snacks",
-    "image": null,
-    "image_alt": null,
-    "card_style": "dark",
+    "image": "",
+    "image_alt": "",
+    "tone": "dark",
     "time": "35 min",
     "yield": "Serves 4",
     "intro": "Crunchy, salty and packed with plant protein. The snack you reach for instead of crisps.",
@@ -174,6 +190,8 @@
     ],
     "tip": "Best eaten the same day. For a change, try curry powder or chilli flakes in place of the paprika.",
     "featured": false,
-    "page": "recipe-roasted-spiced-chickpeas.html"
+    "homepage": false,
+    "status": "published",
+    "order": 5
   }
 ]
