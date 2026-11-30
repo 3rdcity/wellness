@@ -1,6 +1,7 @@
 // Field rules for each content type. Everything coming from the admin passes
 // through clean() before it is stored, so the public pages can trust the shape.
 import { HttpError } from "./core.mjs";
+import { PAGE_KEYS } from "./seo.js";
 
 export const POST_TAGS = ["Health", "Movement", "Mind", "Nutrition"];
 export const RECIPE_CATEGORIES = ["Breakfast", "Mains", "Snacks", "Drinks"];
@@ -115,6 +116,10 @@ export const SCHEMAS = {
         excerpt: str(input.excerpt, 600, "Excerpt"),
         body: str(input.body, 100000, "Body"),
         featured: bool(input.featured),
+        seo_title: str(input.seo_title, 120, "Search title"),
+        seo_description: str(input.seo_description, 320, "Search description"),
+        seo_image: image(input.seo_image, "Share image"),
+        noindex: bool(input.noindex),
         status: oneOf(input.status, STATUSES, "Status", "draft"),
         order: num(input.order),
       };
@@ -140,6 +145,10 @@ export const SCHEMAS = {
         tip: str(input.tip, 1000, "Tip"),
         featured: bool(input.featured),
         homepage: bool(input.homepage),
+        seo_title: str(input.seo_title, 120, "Search title"),
+        seo_description: str(input.seo_description, 320, "Search description"),
+        seo_image: image(input.seo_image, "Share image"),
+        noindex: bool(input.noindex),
         status: oneOf(input.status, STATUSES, "Status", "draft"),
         order: num(input.order),
       };
@@ -189,5 +198,45 @@ export function cleanMessage(input) {
     phone: str(input.phone, 40, "Phone"),
     topic: MESSAGE_TOPICS.includes(input.topic) ? input.topic : "Something else",
     message: required(str(input.message, 5000, "Message"), "Message"),
+  };
+}
+
+const TITLE_FORMATS = ["{site} — {title}", "{title} — {site}", "{title} | {site}"];
+
+export function cleanSeo(input) {
+  if (!input || typeof input !== "object") throw new HttpError(400, "SEO settings must be an object.");
+  const siteUrl = str(input.site_url, 200, "Site address").replace(/\/+$/, "");
+  if (siteUrl && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(siteUrl)) {
+    throw new HttpError(400, "Site address should look like https://www.example.org (no path).");
+  }
+  const token = (v, field) => {
+    let t = str(v, 200, field);
+    // Accept the whole <meta ... content="..."> tag pasted from Google or Bing.
+    const m = t.match(/content=["']([^"']+)["']/i);
+    if (m) t = m[1];
+    if (t && !/^[A-Za-z0-9_\-.=+\/]+$/.test(t)) throw new HttpError(400, `${field} should be just the code, letters and numbers only.`);
+    return t;
+  };
+  const pages = {};
+  for (const key of PAGE_KEYS) {
+    const pg = (input.pages || {})[key] || {};
+    pages[key] = {
+      title: str(pg.title, 120, `${key} page title`),
+      description: str(pg.description, 320, `${key} page description`),
+      image: image(pg.image, `${key} page share image`),
+      noindex: bool(pg.noindex),
+    };
+  }
+  return {
+    site_name: required(str(input.site_name, 80, "Site name"), "Site name"),
+    title_format: TITLE_FORMATS.includes(input.title_format) ? input.title_format : TITLE_FORMATS[0],
+    default_description: str(input.default_description, 320, "Default description"),
+    default_image: image(input.default_image, "Default share image"),
+    site_url: siteUrl,
+    twitter_handle: str(input.twitter_handle, 40, "X / Twitter handle").replace(/^@/, "").replace(/[^A-Za-z0-9_]/g, ""),
+    google_verification: token(input.google_verification, "Google verification code"),
+    bing_verification: token(input.bing_verification, "Bing verification code"),
+    discourage_indexing: bool(input.discourage_indexing),
+    pages,
   };
 }

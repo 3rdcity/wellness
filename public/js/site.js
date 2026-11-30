@@ -252,8 +252,7 @@
     var r = list[idx];
     if (!r) return notFound("recipe", "/recipes.html", "ALL RECIPES");
 
-    document.title = "Wellness Without Limits — " + r.title;
-    setMeta(r.intro);
+    setPageMeta(r.title, r.intro);
     var t = tone(r);
     var hero = document.querySelector("[data-wwl-hero]");
     var crumbColor = r.image ? "rgba(255,255,255,0.85)" : t.crumb;
@@ -316,8 +315,7 @@
   R["post-page"] = function (el, data) {
     var p = data.post;
     if (!p) return notFound("article", "/", "BACK HOME");
-    document.title = "Wellness Without Limits — " + p.title;
-    setMeta(p.excerpt || p.title);
+    setPageMeta(p.title, p.excerpt || p.title);
     var hero = document.querySelector("[data-wwl-hero]");
     hero.querySelector("[data-wwl-hero-media]").innerHTML = p.image
       ? '<img src="' + img(p.image) + '" alt="' + esc(p.image_alt) + '" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block"><div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.4) 45%, rgba(0,0,0,0.75) 100%)"></div>'
@@ -396,6 +394,14 @@
     }).join("");
     document.dispatchEvent(new CustomEvent("wwl:filters"));
   };
+
+  // The edge function writes proper SEO tags on Netlify. Only fill in a
+  // basic title when they're missing (e.g. a plain local preview).
+  function setPageMeta(title, description) {
+    if (document.querySelector('meta[property="og:title"]')) return;
+    document.title = "Wellness Without Limits — " + title;
+    setMeta(description);
+  }
 
   function setMeta(text) {
     var m = document.querySelector('meta[name="description"]');

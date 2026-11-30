@@ -45,6 +45,7 @@
     out: '<path d="M14 4h6v16h-6M10 8l-4 4 4 4M6 12h10"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
   };
   function icon(name) {
     return h("span", {
@@ -119,7 +120,7 @@
     if (replace) { history.replaceState(null, "", hash); lastHash = hash; route(); }
     else location.hash = hash;
   }
-  function markDirty() { dirty = true; var s = document.querySelector(".savebar .status-text"); if (s) s.textContent = "Unsaved changes"; }
+  function markDirty() { runPreviews(); dirty = true; var s = document.querySelector(".savebar .status-text"); if (s) s.textContent = "Unsaved changes"; }
 
   var SECTIONS = [
     { id: "", label: "Dashboard", icon: "home" },
@@ -128,6 +129,7 @@
     { id: "directory", label: "Directory", icon: "directory" },
     { id: "messages", label: "Messages", icon: "messages" },
     { id: "navigation", label: "Navigation", icon: "nav" },
+    { id: "seo", label: "SEO", icon: "search" },
   ];
 
   function shell(active) {
@@ -166,6 +168,7 @@
 
   function route() {
     if (!state.admin) return;
+    previewUpdaters = [];
     var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     var section = parts[0] || "";
     var id = parts[1] ? decodeURIComponent(parts[1]) : null;
@@ -175,6 +178,7 @@
     if (TYPES[section]) return id ? viewEditor(main, section, id) : viewList(main, section);
     if (section === "messages") return viewMessages(main, id);
     if (section === "navigation") return viewNav(main);
+    if (section === "seo") return viewSeo(main);
     main.appendChild(h("div", { class: "empty" }, h("strong", null, "Page not found"), h("a", { href: "#/" }, "Back to the dashboard")));
   }
 
@@ -310,7 +314,7 @@
       h("span", { class: "hint" }, "Say what's in the picture, in a few words. Leave empty if it's only decoration.")) : null;
     return h("div", { class: "field" },
       h("span", { class: "label" }, label),
-      h("div", { class: "imgfield" }, preview,
+      h("div", { class: "imgfield" + (opts.share ? " share" : "") }, preview,
         h("div", { class: "btns" },
           h("button", { type: "button", class: "btn small", onclick: function () { fileInput.click(); } }, "Upload"),
           h("button", { type: "button", class: "btn small secondary", onclick: function () { openLibrary(set); } }, "Choose existing"),
@@ -487,6 +491,88 @@
       h("span", { class: "hint" }, "Formatting uses Markdown: ## for a heading, **bold**, - for a list. Preview shows how it will look."));
   }
 
+  // ---------- SEO helpers ----------
+
+  var previewUpdaters = [];
+  function runPreviews() { previewUpdaters.forEach(function (fn) { try { fn(); } catch (e) { /* ignore */ } }); }
+
+  var SEO_FALLBACK = { site_name: "Wellness Without Limits", title_format: "{site} — {title}", default_description: "", pages: {} };
+  function seoSettings() { return state.seo || SEO_FALLBACK; }
+  function loadSeo(force) {
+    if (state.seo && !force) return Promise.resolve(state.seo);
+    return api("GET", "/api/admin/seo").then(function (r) { state.seo = r.settings; return state.seo; });
+  }
+  function fmtTitle(title) {
+    var s = seoSettings();
+    if (!title) return s.site_name;
+    return String(s.title_format || "{site} — {title}").replace("{site}", s.site_name).replace("{title}", title);
+  }
+  function plainMd(md) {
+    return String(md || "").replace(/```[\s\S]*?```/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/<[^>]+>/g, " ").replace(/^[#>\-*+\s]+|[*_`~]/gm, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  function cut(t, n) { t = String(t || ""); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : t; }
+
+  // A Google-style result preview that refreshes as the form changes.
+  function serpPreview(get) {
+    var url = h("span", { class: "serp-url" });
+    var title = h("span", { class: "serp-title" });
+    var desc = h("span", { class: "serp-desc" });
+    var box = h("div", { class: "serp", "aria-label": "Search result preview" }, url, title, desc);
+    function update() {
+      var v = get();
+      url.textContent = v.url;
+      title.textContent = cut(v.title, 62);
+      desc.textContent = v.desc ? cut(v.desc, 158) : "Add a description so people know what they'll find.";
+      desc.classList.toggle("missing", !v.desc);
+    }
+    previewUpdaters.push(update);
+    update();
+    return h("div", { class: "field" }, h("span", { class: "label" }, "Preview on Google"), box);
+  }
+
+  // Adds a live character counter under a text field.
+  function counted(fieldEl, ideal, getFallback) {
+    var input = fieldEl.querySelector("input, textarea");
+    var counter = h("span", { class: "counter" });
+    function update() {
+      var n = input.value.length;
+      if (!n) {
+        counter.textContent = getFallback ? "Empty, so " + getFallback() : "";
+        counter.className = "counter";
+        return;
+      }
+      counter.textContent = n + " / " + ideal + " characters" + (n > ideal ? " · Google may cut this off" : "");
+      counter.className = "counter" + (n > ideal ? " warn" : n >= ideal * 0.6 ? " good" : "");
+    }
+    input.addEventListener("input", update);
+    previewUpdaters.push(update);
+    update();
+    fieldEl.appendChild(counter);
+    return fieldEl;
+  }
+
+  function seoCard(m, type) {
+    var base = type === "posts" ? "/posts/" : "/recipes/";
+    function fallbackDesc() {
+      return (type === "posts" ? m.excerpt || plainMd(m.body) : m.intro) || seoSettings().default_description;
+    }
+    return card("Search & sharing", [
+      h("p", { class: "hint", style: "margin:-8px 0 0;font-size:13px;color:#5F6B68;line-height:1.55" },
+        "How this " + (type === "posts" ? "article" : "recipe") + " shows on Google and in link previews (WhatsApp, Facebook, LinkedIn). Leave blank to use the title and " + (type === "posts" ? "excerpt" : "intro") + "."),
+      serpPreview(function () {
+        return { url: location.host + base + (m.slug || slugify(m.title) || "…"), title: m.seo_title || fmtTitle(m.title || "Untitled"), desc: m.seo_description || fallbackDesc() };
+      }),
+      counted(text(m, "seo_title", "Search title", { max: 120, hint: "Shown exactly as written. Aim for 50–60 characters." }), 60,
+        function () { return "uses “" + cut(fmtTitle(m.title || "Untitled"), 48) + "”"; }),
+      counted(area(m, "seo_description", "Search description", { rows: 3, max: 320, hint: "One or two plain sentences. Aim for 120–160 characters." }), 160,
+        function () { return "uses the " + (type === "posts" ? "excerpt or article text" : "intro"); }),
+      imageField(m, "seo_image", null, "Share image", { share: true, emptyText: "Uses the " + (type === "posts" ? "cover image" : "photo") + ". Pick a different one here if you like.", hint: "Shown when the link is shared. Wide photos (about 1200 × 630) work best." }),
+      check(m, "noindex", "Hide from search engines", "It stays on the site, but Google is asked not to list it."),
+    ]);
+  }
+
   // ---------- content types ----------
 
   var TONES = [
@@ -499,7 +585,7 @@
   var TYPES = {
     posts: {
       label: "Posts", singular: "post", titleKey: "title", reorder: false,
-      empty: { title: "", slug: "", tag: "Health", author: "WWL Team", date: new Date().toISOString().slice(0, 10), image: "", image_alt: "", excerpt: "", body: "", featured: false, status: "draft" },
+      empty: { title: "", slug: "", tag: "Health", author: "WWL Team", date: new Date().toISOString().slice(0, 10), image: "", image_alt: "", excerpt: "", body: "", featured: false, seo_title: "", seo_description: "", seo_image: "", noindex: false, status: "draft" },
       view: function (x) { return "/posts/" + x.slug; },
       sort: function (a, b) { return (b.date || "") > (a.date || "") ? 1 : (b.date || "") < (a.date || "") ? -1 : (a.order || 0) - (b.order || 0); },
       meta: function (x) { return [x.tag, x.author, x.date ? fmtDate(x.date) : "No date", x.featured ? pill("Feature card", "star") : null]; },
@@ -523,13 +609,14 @@
               text(m, "author", "Author", { max: 120 }),
             ]),
             card("Cover image", [imageField(m, "image", "image_alt", "Cover", {})]),
+            seoCard(m, "posts"),
           ],
         };
       },
     },
     recipes: {
       label: "Recipes", singular: "recipe", titleKey: "title", reorder: true,
-      empty: { title: "", slug: "", category: "Mains", image: "", image_alt: "", tone: "", time: "", yield: "", intro: "", ingredients: [""], method: [""], tip: "", featured: false, homepage: false, status: "draft" },
+      empty: { title: "", slug: "", category: "Mains", image: "", image_alt: "", tone: "", time: "", yield: "", intro: "", ingredients: [""], method: [""], tip: "", featured: false, homepage: false, seo_title: "", seo_description: "", seo_image: "", noindex: false, status: "draft" },
       view: function (x) { return "/recipes/" + x.slug; },
       meta: function (x) {
         return [x.category, [x.time, x.yield].filter(Boolean).join(" · "), x.featured ? pill("Recipe of the week", "star") : null, x.homepage ? pill("Homepage") : null];
@@ -565,6 +652,7 @@
             ]),
             card("Details", [select(m, "category", "Category", ["Breakfast", "Mains", "Snacks", "Drinks"])]),
             card("Photo", [imageField(m, "image", "image_alt", "Photo", { onChange: paintTones, emptyText: "No photo. A colour tile will be used instead." }), toneWrap]),
+            seoCard(m, "recipes"),
           ],
         };
       },
@@ -724,7 +812,8 @@
     var T = TYPES[type];
     var isNew = id === "new";
     main.appendChild(h("p", { style: "color:#5F6B68" }, "Loading…"));
-    api("GET", "/api/admin/" + type).then(function (r) {
+    Promise.all([api("GET", "/api/admin/" + type), loadSeo().catch(function () { return null; })]).then(function (res) {
+      var r = res[0];
       var all = r.items;
       var found = isNew ? null : all.filter(function (x) { return x.id === id; })[0];
       if (!isNew && !found) {
@@ -950,6 +1039,145 @@
       }).catch(function (e) { saveBtn.disabled = false; statusText.textContent = "Not saved"; fail(e); });
     }
     api("GET", "/api/admin/nav").then(function (r) { items = r.items; paint(); }).catch(fail);
+  }
+
+  // ---------- views: SEO ----------
+
+  var SEO_PAGES = [
+    { key: "home", label: "Home", path: "/" },
+    { key: "about", label: "About", path: "/about.html" },
+    { key: "recipes", label: "Recipes", path: "/recipes.html" },
+    { key: "contact", label: "Contact", path: "/contact.html" },
+    { key: "directory", label: "Directory", path: "/directory.html" },
+  ];
+
+  function seoIssues(settings, posts, recipes) {
+    var issues = [], checked = 0;
+    function add(where, href, problem) { issues.push({ where: where, href: href, problem: problem }); }
+    function check(x, type) {
+      if (x.status !== "published" || x.noindex) return;
+      checked++;
+      var label = (type === "posts" ? "Post: " : "Recipe: ") + x.title;
+      var href = "#/" + type + "/" + encodeURIComponent(x.id);
+      var title = x.seo_title || fmtTitle(x.title);
+      var desc = x.seo_description || (type === "posts" ? x.excerpt || plainMd(x.body) : x.intro);
+      if (!desc) add(label, href, "No description. Google will guess one from the page.");
+      if (title.length > 60) add(label, href, "Search title is " + title.length + " characters. Google usually shows about 60.");
+      if (x.seo_description && x.seo_description.length > 160) add(label, href, "Search description is " + x.seo_description.length + " characters. Aim for 160 or fewer.");
+      if (!x.image && !x.seo_image) add(label, href, "No share image. Link previews will use the site's default photo.");
+      if (x.image && !x.image_alt) add(label, href, "Photo has no alt text, which helps image search and screen readers.");
+    }
+    posts.forEach(function (x) { check(x, "posts"); });
+    recipes.forEach(function (x) { check(x, "recipes"); });
+    SEO_PAGES.forEach(function (pg) {
+      var conf = settings.pages[pg.key] || {};
+      if (conf.noindex) return;
+      checked++;
+      if (!conf.description && !settings.default_description) add("Page: " + pg.label, "#seo-page-" + pg.key, "No description.");
+    });
+    return { issues: issues, checked: checked };
+  }
+
+  function viewSeo(main) {
+    main.appendChild(pageHead("SEO", "SEARCH & SHARING"));
+    main.appendChild(h("p", { style: "margin:-12px 0 24px;color:#5F6B68;max-width:680px" },
+      "Control how the site shows up on Google and how links look when they're shared. Posts and recipes also have their own “Search & sharing” box when you edit them."));
+    var body = h("div", { class: "stack" }, h("p", { style: "color:#5F6B68" }, "Loading…"));
+    main.appendChild(body);
+
+    Promise.all([loadSeo(true), api("GET", "/api/admin/posts"), api("GET", "/api/admin/recipes")]).then(function (res) {
+      var m = JSON.parse(JSON.stringify(res[0]));
+      var posts = res[1].items, recipes = res[2].items;
+      clear(body);
+
+      // Health check
+      var health = seoIssues(res[0], posts, recipes);
+      // One row per page, listing everything to fix there.
+      var grouped = [];
+      health.issues.forEach(function (i) {
+        var g = grouped.filter(function (x) { return x.where === i.where; })[0];
+        if (!g) { g = { where: i.where, href: i.href, problems: [] }; grouped.push(g); }
+        g.problems.push(i.problem);
+      });
+      var okCount = health.checked - grouped.length;
+      body.appendChild(h("section", { class: "card stack" },
+        h("div", { style: "display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap" },
+          h("h2", { style: "margin:0" }, "Health check"),
+          h("span", { class: "pill " + (health.issues.length ? "draft" : "live") }, okCount + " of " + health.checked + " pages look good")),
+        m.discourage_indexing ? h("div", { class: "notice warn" }, h("strong", null, "Search engines are switched off. "), "The whole site is hidden from Google. Turn this off below when you're ready to be found.") : null,
+        grouped.length
+          ? h("div", { class: "issues" }, grouped.map(function (i) {
+            return h("div", { class: "issue" },
+              h("div", { class: "body" }, h("strong", null, i.where), i.problems.map(function (pr) { return h("span", null, "• " + pr); })),
+              h("a", { class: "btn small secondary", href: i.href, onclick: i.href.charAt(1) === "s" ? function (e) {
+                e.preventDefault(); var t = document.getElementById(i.href.slice(1)); if (t) { t.open = true; t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+              } : null }, "Fix"));
+          }))
+          : h("p", { style: "margin:0;color:#5F6B68" }, "Nothing to fix. Every published page has a title, description and share image.")));
+
+      // Site-wide settings
+      var formatOpts = [
+        { value: "{site} — {title}", label: "Wellness Without Limits — Page name" },
+        { value: "{title} — {site}", label: "Page name — Wellness Without Limits" },
+        { value: "{title} | {site}", label: "Page name | Wellness Without Limits" },
+      ];
+      body.appendChild(card("Site settings", [
+        h("div", { class: "grid-2" },
+          text(m, "site_name", "Site name", { max: 80, required: true }),
+          select(m, "title_format", "Page title style", formatOpts, { hint: "How titles appear in Google and browser tabs." })),
+        counted(area(m, "default_description", "Default description", { rows: 2, max: 320, hint: "Used for any page that doesn't have its own." }), 160),
+        imageField(m, "default_image", null, "Default share image", { share: true, hint: "Shown when a link without its own image is shared. Wide photos (about 1200 × 630) work best." }),
+        h("details", { class: "more" }, h("summary", null, "Advanced: site address, X/Twitter, search console codes"),
+          h("div", { class: "stack", style: "margin-top:16px" },
+            text(m, "site_url", "Main site address", { type: "url", placeholder: "https://www.yourdomain.org", hint: "Optional. If the site has its own domain, put it here so Google always links to that one, not the netlify.app address." }),
+            text(m, "twitter_handle", "X / Twitter account", { placeholder: "yourhandle", max: 40 }),
+            h("div", { class: "grid-2" },
+              text(m, "google_verification", "Google Search Console code", { placeholder: "Paste the code or the whole meta tag", hint: "From Search Console → Add property → HTML tag." }),
+              text(m, "bing_verification", "Bing Webmaster code", { placeholder: "Paste the code or the whole meta tag" })))),
+        h("div", { class: "notice warn" }, check(m, "discourage_indexing", "Hide the whole site from search engines", "Use while the site is being built. Remember to turn it off at launch.")),
+      ]));
+
+      // Per-page settings
+      var pagesWrap = h("div", { class: "stack" });
+      SEO_PAGES.forEach(function (pg) {
+        var pm = m.pages[pg.key];
+        var isHome = pg.key === "home";
+        pagesWrap.appendChild(h("details", { class: "page-seo", id: "seo-page-" + pg.key },
+          h("summary", null, h("span", { class: "nm" }, pg.label), pm.noindex ? pill("Hidden from search", "draft") : null, h("span", { class: "path" }, pg.path)),
+          h("div", { class: "stack", style: "margin-top:16px" },
+            serpPreview(function () {
+              return { url: location.host + pg.path, title: isHome ? fmtTitle(pm.title) : fmtTitle(pm.title || pg.label), desc: pm.description || m.default_description };
+            }),
+            counted(text(pm, "title", "Page title", { max: 120, placeholder: isHome ? "e.g. Because healing belongs to everyone" : pg.label,
+              hint: "The site name is added automatically using your title style." }), 45),
+            counted(area(pm, "description", "Description", { rows: 2, max: 320 }), 160, function () { return "uses the default description"; }),
+            imageField(pm, "image", null, "Share image", { share: true, emptyText: "Uses the default share image." }),
+            check(pm, "noindex", "Hide this page from search engines", pg.key === "directory" ? "On by default while the Directory is hidden from the menu. Turn it off when you launch the Directory." : null))));
+      });
+      body.appendChild(card("Pages", [pagesWrap]));
+
+      // Sitemap & robots
+      body.appendChild(card("Sitemap", [
+        h("p", { style: "margin:0;font-size:14px;line-height:1.7" },
+          "These update by themselves whenever you publish or hide something. To get listed faster, add the sitemap in ",
+          h("a", { href: "https://search.google.com/search-console", target: "_blank", rel: "noopener" }, "Google Search Console"),
+          " under Sitemaps."),
+        h("div", { style: "display:flex;gap:10px;flex-wrap:wrap" },
+          h("a", { class: "btn small secondary", href: "/sitemap.xml", target: "_blank", rel: "noopener" }, "View sitemap.xml"),
+          h("a", { class: "btn small secondary", href: "/robots.txt", target: "_blank", rel: "noopener" }, "View robots.txt")),
+      ]));
+
+      var statusText = h("span", { class: "status-text" }, "");
+      var saveBtn = h("button", { type: "button", class: "btn", onclick: function () {
+        if (!String(m.site_name || "").trim()) { toast("Site name is required.", true); return; }
+        saveBtn.disabled = true; statusText.textContent = "Saving…";
+        api("PUT", "/api/admin/seo", m).then(function (r) {
+          state.seo = r.settings; dirty = false; toast("SEO settings saved");
+          go("#/seo", true);
+        }).catch(function (e) { saveBtn.disabled = false; statusText.textContent = "Not saved"; fail(e); });
+      } }, "Save SEO settings");
+      body.appendChild(h("div", { class: "savebar" }, statusText, saveBtn));
+    }).catch(fail);
   }
 
   // ---------- boot ----------

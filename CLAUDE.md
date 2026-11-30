@@ -10,6 +10,7 @@ Static pages in `public/` + Netlify Functions (`netlify/functions/`) + Netlify B
 - `public/js/site.js` renders live content into elements marked `data-wwl-render` and rebuilds menus marked `data-wwl-nav` / `data-wwl-footer-nav`. Static markup is the fallback, so keep it in sync with the look.
 - `recipe.html` and `post.html` are templates served at `/recipes/:slug` and `/posts/:slug` (rewrites in netlify.toml). Use absolute paths (`/images/...`) in them.
 - Validation for every field is in `netlify/lib/schema.mjs`. Add new fields there, in the admin form (`TYPES` in admin.js) and in the renderer.
+- SEO: settings live in Blobs doc `seo` (defaults in `DEFAULT_SEO`, `netlify/lib/seo.js`). Posts and recipes have `seo_title`, `seo_description`, `seo_image` and `noindex`. `netlify/edge-functions/seo.js` injects tags server-side; keep `netlify/lib/seo.js` free of imports so it runs in both Deno (edge) and Node. `site.js` doesn't touch titles when the edge tags are present.
 - Auth is a single shared `ADMIN_PASSWORD` env var. Per-person logins would be the next step if the team grows.
 
 ## Design system (match it exactly in the dashboard)

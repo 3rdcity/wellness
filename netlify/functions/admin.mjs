@@ -3,6 +3,7 @@
 //   GET    /api/admin/:collection              posts | recipes | directory | nav | messages
 //   POST   /api/admin/:collection              create (posts, recipes, directory)
 //   PUT    /api/admin/nav                      replace the whole menu
+//   GET    /api/admin/seo   PUT /api/admin/seo  site-wide SEO settings
 //   POST   /api/admin/:collection/reorder      { ids: [...] }
 //   PUT    /api/admin/:collection/:id          update
 //   PATCH  /api/admin/messages/:id             { read?, archived? }
@@ -11,7 +12,8 @@ import {
   handle, json, error, readJsonBody, requireAdmin, readDoc, writeDoc,
   messageStore, purgePublicCache, newId, COLLECTIONS, HttpError,
 } from "../lib/core.mjs";
-import { SCHEMAS, cleanNav } from "../lib/schema.mjs";
+import { SCHEMAS, cleanNav, cleanSeo } from "../lib/schema.mjs";
+import { mergeSeo } from "../lib/seo.js";
 
 function uniqueSlug(items, slug, selfId) {
   const taken = new Set(items.filter((x) => x.id !== selfId).map((x) => x.slug));
@@ -151,6 +153,18 @@ export default handle(async (req, context) => {
       await writeDoc("nav", clean);
       await purgePublicCache();
       return json({ items: clean });
+    }
+    return error(405, "Method not allowed.");
+  }
+
+  if (collection === "seo") {
+    if (id) return error(404, "Not found.");
+    if (req.method === "GET") return json({ settings: mergeSeo(await readDoc("seo")) });
+    if (req.method === "PUT") {
+      const clean = cleanSeo(await readJsonBody(req));
+      await writeDoc("seo", clean);
+      await purgePublicCache();
+      return json({ settings: mergeSeo(clean) });
     }
     return error(405, "Method not allowed.");
   }

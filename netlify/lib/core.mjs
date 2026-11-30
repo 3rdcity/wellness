@@ -6,12 +6,14 @@ import seedPosts from "../../public/content/posts.json" with { type: "json" };
 import seedRecipes from "../../public/content/recipes.json" with { type: "json" };
 import seedDirectory from "../../public/content/directory.json" with { type: "json" };
 import seedNav from "../../public/content/nav.json" with { type: "json" };
+import { DEFAULT_SEO } from "./seo.js";
 
 export const SEEDS = {
   posts: seedPosts,
   recipes: seedRecipes,
   directory: seedDirectory,
   nav: seedNav,
+  seo: DEFAULT_SEO,
 };
 
 export const COLLECTIONS = ["posts", "recipes", "directory"];
@@ -32,7 +34,7 @@ export async function readDoc(name) {
   const store = contentStore();
   const data = await store.get(name, { type: "json" });
   if (data !== null && data !== undefined) return data;
-  const seed = structuredClone(SEEDS[name] ?? []);
+  const seed = structuredClone(SEEDS[name] ?? []);  // arrays, except "seo" (an object)
   await store.setJSON(name, seed);
   return seed;
 }

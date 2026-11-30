@@ -1,9 +1,10 @@
 // GET /api/public — published content for the public pages.
-//   ?include=nav,posts,recipes,directory  (default: nav,posts,recipes)
+//   ?include=nav,posts,recipes,directory,seo  (default: nav,posts,recipes)
 //   &post=<slug>                          adds that post with its body
 import { handle, json, error, readDoc } from "../lib/core.mjs";
+import { mergeSeo } from "../lib/seo.js";
 
-const PUBLIC_SECTIONS = ["nav", "posts", "recipes", "directory"];
+const PUBLIC_SECTIONS = ["nav", "posts", "recipes", "directory", "seo"];
 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 const byDateThenOrder = (a, b) => {
@@ -29,6 +30,10 @@ export default handle(async (req) => {
     const doc = await readDoc(section);
     if (section === "nav") {
       out.nav = doc;
+      continue;
+    }
+    if (section === "seo") {
+      out.seo = mergeSeo(doc);
       continue;
     }
     let items = doc.filter((x) => x.status === "published");
