@@ -43,9 +43,7 @@
   header [style*="height: 1px; background: rgba(255,255,255,0.6)"],
   header [style*="width: 1px; height: 16px"] { display: none !important; }
 
-  /* Bigger tap areas without changing the look */
-  [data-wwl-nav] { flex-wrap: wrap; justify-content: center; row-gap: 0 !important; }
-  [data-wwl-nav] a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  /* Bigger tap areas on footer links without changing the look */
   footer [style*="flex-direction: column; gap: 12px"] { gap: 2px !important; }
   footer [style*="flex-direction: column; gap: 12px"] > a { padding: 8px 0; }
   footer [style*="gap: 22px"] > a { padding: 10px 4px; margin: -10px -4px; }
@@ -72,6 +70,62 @@
 
 /* Very small phones (iPhone SE and similar) */
 @media (max-width: 400px) {
-  nav > div:nth-child(2) { padding: 12px 14px !important; gap: 10px !important; font-size: 13.5px !important; }
   [style*="font-size: 64px"] { font-size: 40px !important; }
+}
+
+/* ---------- mobile menu (hamburger) ---------- */
+.wwl-burger { display: none; }
+@media (max-width: 640px) {
+  .js nav > [data-wwl-nav], .js nav > div:nth-child(3) { display: none !important; }
+  .js .wwl-burger {
+    display: flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
+    background: #fff; color: #1E2B2A; cursor: pointer;
+  }
+}
+.wwl-burger .bars { position: relative; width: 20px; height: 14px; }
+.wwl-burger .bars i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; }
+.wwl-burger .bars i:nth-child(1) { top: 0; }
+.wwl-burger .bars i:nth-child(2) { top: 6px; }
+.wwl-burger .bars i:nth-child(3) { top: 12px; width: 70%; }
+
+.wwl-menu {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column;
+  padding: 26px 5% max(32px, env(safe-area-inset-bottom));
+  background: #2E3A38; color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
+}
+.wwl-menu.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+.wwl-menu-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wwl-menu-top img { height: 46px; width: auto; display: block; }
+.wwl-menu-close {
+  width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.35);
+  background: transparent; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.wwl-menu-links { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-direction: column; }
+.wwl-menu-links li {
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.wwl-menu.is-open .wwl-menu-links li { opacity: 1; transform: none; }
+.wwl-menu-links a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 10px 0;
+  font-family: Marcellus, serif; font-size: 32px; line-height: 1.15; color: #fff; text-decoration: none;
+}
+.wwl-menu-links a::after { content: "→"; font-family: Inter, sans-serif; font-size: 20px; opacity: .45; }
+.wwl-menu-links a[aria-current="page"] { color: #9FD9D3; }
+.wwl-menu-links a[aria-current="page"]::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #0E7C7B; box-shadow: 0 0 0 4px rgba(14,124,123,0.35); opacity: 1; }
+.wwl-menu-foot { margin-top: auto; padding-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+.wwl-menu-foot .tag { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.02em; color: #CFE3DD; }
+.wwl-menu-social { display: flex; gap: 10px; }
+.wwl-menu-social a { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #1E2B2A; display: flex; align-items: center; justify-content: center; }
+html.wwl-menu-open, html.wwl-menu-open body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .wwl-menu, .wwl-menu-links li { transition: none !important; }
 }

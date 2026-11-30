@@ -526,11 +526,96 @@
     schedule();
   }
 
+  // ---------- mobile menu ----------
+
+  function initMobileMenu() {
+    var nav = document.querySelector("header nav");
+    var pill = nav && nav.querySelector("[data-wwl-nav]");
+    if (!pill) return;
+
+    var burger = document.createElement("button");
+    burger.type = "button";
+    burger.className = "wwl-burger";
+    burger.setAttribute("aria-label", "Open menu");
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-controls", "wwl-menu");
+    burger.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>';
+    nav.appendChild(burger);
+
+    var menu = document.createElement("div");
+    menu.id = "wwl-menu";
+    menu.className = "wwl-menu";
+    menu.setAttribute("role", "dialog");
+    menu.setAttribute("aria-modal", "true");
+    menu.setAttribute("aria-label", "Menu");
+    menu.innerHTML =
+      '<div class="wwl-menu-top"><a href="/" aria-label="Wellness Without Limits home"><img src="/images/logo.png" alt="Wellness Without Limits"></a>' +
+      '<button type="button" class="wwl-menu-close" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<ul class="wwl-menu-links"></ul>' +
+      '<div class="wwl-menu-foot"><span class="tag">Humanity. Connection. Truth.</span><div class="wwl-menu-social"></div></div>';
+    document.body.appendChild(menu);
+    var list = menu.querySelector(".wwl-menu-links");
+    var closeBtn = menu.querySelector(".wwl-menu-close");
+
+    // Build the panel from whatever the live menu currently shows.
+    function fill() {
+      list.innerHTML = "";
+      Array.prototype.forEach.call(pill.querySelectorAll("a"), function (a, i) {
+        var li = document.createElement("li");
+        li.style.transitionDelay = 60 + i * 45 + "ms";
+        var link = a.cloneNode(true);
+        link.removeAttribute("style");
+        li.appendChild(link);
+        list.appendChild(li);
+      });
+      var social = menu.querySelector(".wwl-menu-social");
+      social.innerHTML = "";
+      var icons = nav.querySelector(":scope > div:nth-child(3)");
+      if (icons) Array.prototype.forEach.call(icons.querySelectorAll("a"), function (a) {
+        var c = a.cloneNode(true);
+        c.removeAttribute("style");
+        social.appendChild(c);
+      });
+    }
+
+    function open() {
+      fill();
+      menu.classList.add("is-open");
+      document.documentElement.classList.add("wwl-menu-open");
+      burger.setAttribute("aria-expanded", "true");
+      setTimeout(function () { closeBtn.focus(); }, 50);
+    }
+    function close(returnFocus) {
+      if (!menu.classList.contains("is-open")) return;
+      menu.classList.remove("is-open");
+      document.documentElement.classList.remove("wwl-menu-open");
+      burger.setAttribute("aria-expanded", "false");
+      if (returnFocus !== false) burger.focus();
+    }
+
+    burger.addEventListener("click", open);
+    closeBtn.addEventListener("click", function () { close(); });
+    list.addEventListener("click", function (e) { if (e.target.closest("a")) close(false); });
+    document.addEventListener("keydown", function (e) {
+      if (!menu.classList.contains("is-open")) return;
+      if (e.key === "Escape") return close();
+      if (e.key === "Tab") {
+        // Keep keyboard focus inside the open menu.
+        var f = menu.querySelectorAll("a, button");
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.matchMedia("(min-width: 641px)").addEventListener("change", function (m) { if (m.matches) close(false); });
+  }
+
   // ---------- boot ----------
 
   function boot() {
     initFilters();
     initHeroSlider();
+    initMobileMenu();
     var targets = document.querySelectorAll("[data-wwl-render]");
     var include = ["nav"];
     var postSlug = null;
