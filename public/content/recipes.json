@@ -1,0 +1,179 @@
+[
+  {
+    "slug": "beef-cashew-salad",
+    "title": "Seared Beef & Cashew Salad",
+    "category": "Mains",
+    "image": "images/recipe-beef-salad.jpg",
+    "image_alt": "Seared beef salad with chilli and cashews",
+    "card_style": null,
+    "time": "25 min",
+    "yield": "Serves 4",
+    "intro": "Fresh, crunchy and full of flavour. A lighter main that still feels like a proper meal.",
+    "ingredients": [
+      "500g beef rump or sirloin",
+      "1 tbsp cooking oil",
+      "Salt and black pepper",
+      "1 head of lettuce, leaves separated",
+      "1 red onion, thinly sliced",
+      "1 red chilli, sliced",
+      "A handful of fresh coriander and basil",
+      "½ cup roasted cashews",
+      "Dressing: 3 tbsp lime or lemon juice, 2 tbsp soy sauce, 1 tsp honey, 1 small garlic clove, grated"
+    ],
+    "method": [
+      "Season the beef well. Sear in a very hot pan with the oil for 3–4 minutes a side for medium, then rest for 5 minutes.",
+      "Whisk the dressing ingredients together.",
+      "Slice the beef thinly against the grain.",
+      "Toss the lettuce, onion, chilli and herbs. Top with the beef and cashews, then pour over the dressing."
+    ],
+    "tip": "No rump? Thinly sliced chicken breast works too. Just make sure it's cooked all the way through.",
+    "featured": false,
+    "page": "recipe-beef-cashew-salad.html"
+  },
+  {
+    "slug": "chewy-oat-cookies",
+    "title": "Chewy Oat Cookies",
+    "category": "Snacks",
+    "image": "images/recipe-oat-cookies.jpg",
+    "image_alt": "Oat cookies in a bowl",
+    "card_style": null,
+    "time": "30 min",
+    "yield": "Makes about 16",
+    "intro": "Soft in the middle, golden at the edges. Good with tea, better shared.",
+    "ingredients": [
+      "1 cup rolled oats",
+      "1 cup flour",
+      "½ tsp bicarbonate of soda",
+      "½ tsp cinnamon",
+      "A pinch of salt",
+      "100g butter, softened",
+      "½ cup brown sugar",
+      "1 egg",
+      "1 tsp vanilla",
+      "⅓ cup raisins or chocolate chips"
+    ],
+    "method": [
+      "Heat the oven to 180°C and line a baking tray.",
+      "Beat the butter and sugar until creamy, then beat in the egg and vanilla.",
+      "Mix the oats, flour, bicarb, cinnamon and salt, then stir into the butter mix. Fold in the raisins.",
+      "Roll into balls, place 5cm apart and flatten slightly. Bake for 10–12 minutes and cool on the tray for 5 minutes."
+    ],
+    "tip": "Keep them in an airtight tin for up to five days. Swap the raisins for chopped nuts or other dried fruit.",
+    "featured": false,
+    "page": "recipe-chewy-oat-cookies.html"
+  },
+  {
+    "slug": "grilled-chop-roast-apple",
+    "title": "Grilled Chop with Roast Apple",
+    "category": "Mains",
+    "image": "images/recipe-chop.jpg",
+    "image_alt": "Grilled pork chop with roast apple",
+    "card_style": null,
+    "time": "40 min",
+    "yield": "Serves 4",
+    "intro": "A Sunday-dinner favourite that doesn't need a Sunday budget. Sweet roast apple, a well-seasoned chop and greens on the side.",
+    "ingredients": [
+      "4 pork chops, about 2cm thick",
+      "2 apples, cored and diced",
+      "1 onion, cut into wedges",
+      "1 tbsp cooking oil",
+      "1 tbsp honey",
+      "1 tsp dried thyme or rosemary",
+      "Salt and black pepper",
+      "Greens to serve, like broccoli or green beans"
+    ],
+    "method": [
+      "Heat the oven to 200°C. Toss the apple and onion with the oil, honey and herbs, then roast for 25 minutes.",
+      "Season the chops. Grill or pan-fry for 4–5 minutes a side until cooked through with no pink in the centre. Rest for 5 minutes.",
+      "Steam the greens while the chops rest.",
+      "Serve each chop topped with the roast apple and onion."
+    ],
+    "tip": "No pork? Use chicken thighs and roast them with the apples for 35–40 minutes, until cooked through.",
+    "featured": true,
+    "page": "recipe-grilled-chop-roast-apple.html"
+  },
+  {
+    "slug": "overnight-oats",
+    "title": "Overnight Oats with Banana & Peanut Butter",
+    "category": "Breakfast",
+    "image": null,
+    "image_alt": null,
+    "card_style": "light",
+    "time": "5 min + overnight",
+    "yield": "Serves 2",
+    "intro": "Make it the night before and breakfast is waiting for you. Filling, cheap and no cooking at all.",
+    "ingredients": [
+      "1 cup rolled oats",
+      "1 cup milk, any kind",
+      "½ cup plain yoghurt",
+      "1 tbsp honey",
+      "A pinch of cinnamon",
+      "1 ripe banana",
+      "2 tbsp peanut butter"
+    ],
+    "method": [
+      "Mix the oats, milk, yoghurt, honey and cinnamon in a jar or bowl.",
+      "Mash half the banana and stir it through.",
+      "Cover and leave in the fridge overnight.",
+      "In the morning, top with the rest of the banana, sliced, and the peanut butter."
+    ],
+    "tip": "Make two or three jars at once for grab-and-go breakfasts. They keep in the fridge for up to two days.",
+    "featured": false,
+    "page": "recipe-overnight-oats.html"
+  },
+  {
+    "slug": "ginger-lemon-mint-tea",
+    "title": "Ginger, Lemon & Mint Tea",
+    "category": "Drinks",
+    "image": null,
+    "image_alt": null,
+    "card_style": "teal",
+    "time": "10 min",
+    "yield": "Serves 4",
+    "intro": "Warming when it is cold, refreshing over ice when it is hot. A good swap for another fizzy drink.",
+    "ingredients": [
+      "A thumb of fresh ginger, sliced",
+      "1 lemon",
+      "A handful of fresh mint",
+      "4 cups water",
+      "Honey to taste"
+    ],
+    "method": [
+      "Simmer the ginger in the water for 8 minutes.",
+      "Take it off the heat. Add the mint, the lemon juice and a few lemon slices.",
+      "Leave to steep for 2 minutes, then strain.",
+      "Sweeten with honey if you like. Serve hot, or chill and pour over ice."
+    ],
+    "tip": "Make a big jug and keep it in the fridge for up to three days.",
+    "featured": false,
+    "page": "recipe-ginger-lemon-mint-tea.html"
+  },
+  {
+    "slug": "roasted-spiced-chickpeas",
+    "title": "Roasted Spiced Chickpeas",
+    "category": "Snacks",
+    "image": null,
+    "image_alt": null,
+    "card_style": "dark",
+    "time": "35 min",
+    "yield": "Serves 4",
+    "intro": "Crunchy, salty and packed with plant protein. The snack you reach for instead of crisps.",
+    "ingredients": [
+      "2 tins chickpeas, drained (or 3 cups cooked)",
+      "1 tbsp cooking oil",
+      "1 tsp paprika",
+      "½ tsp ground cumin",
+      "½ tsp garlic powder",
+      "Salt to taste"
+    ],
+    "method": [
+      "Heat the oven to 200°C.",
+      "Pat the chickpeas very dry with a clean towel.",
+      "Toss with the oil, spices and salt, then spread out on a baking tray.",
+      "Roast for 25–30 minutes, shaking halfway, until crisp. They get crunchier as they cool."
+    ],
+    "tip": "Best eaten the same day. For a change, try curry powder or chilli flakes in place of the paprika.",
+    "featured": false,
+    "page": "recipe-roasted-spiced-chickpeas.html"
+  }
+]
