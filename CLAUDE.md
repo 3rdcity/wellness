@@ -27,7 +27,7 @@ Netlify-only (Functions + Blobs) was chosen with Miguel on 2026-11-30, since the
 
 ## Known gaps (don't invent content to fill these; ask)
 
-- Founder names, roles and bio on About ([bracketed] placeholders)
+- The founders/team section was removed from About on request. Bring it back only once names, roles and a bio are supplied
 - Contact email/phone/location (removed from the page for now)
 - Article bodies and dates (the six seeded posts have none; their pages show a "coming soon" note)
 - Social links are `#`. The brand doc lists Instagram, Facebook, LinkedIn, YouTube; the site icons show Twitter, Facebook, YouTube

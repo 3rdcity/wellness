@@ -5,6 +5,12 @@
 [functions]
   node_bundler = "esbuild"
 
+# Renamed post.
+[[redirects]]
+  from = "/posts/world-aids-day-know-your-status"
+  to = "/posts/whole-person-wellness-small-steps"
+  status = 301
+
 # Recipe and post pages are one template each, filled from the content API.
 [[redirects]]
   from = "/recipes/:slug"
