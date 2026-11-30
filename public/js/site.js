@@ -446,10 +446,91 @@
     if (document.querySelector("[data-filter]")) apply("ALL");
   }
 
+  // ---------- hero slider ----------
+
+  function initHeroSlider() {
+    var root = document.querySelector("[data-wwl-hero-slider]");
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll("img"));
+    if (slides.length < 2) return;
+    var DELAY = 6500;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = 0, timer = null, paused = reduced;
+
+    function ensureLoaded(img) {
+      var src = img.getAttribute("data-src");
+      if (src) { img.src = src; img.removeAttribute("data-src"); }
+    }
+    function show(i) {
+      i = (i + slides.length) % slides.length;
+      if (i === current) return;
+      var next = slides[i];
+      ensureLoaded(next);
+      var swap = function () {
+        slides[current].classList.remove("is-active");
+        slides[current].setAttribute("aria-hidden", "true");
+        next.classList.add("is-active");
+        next.removeAttribute("aria-hidden");
+        current = i;
+        dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+        ensureLoaded(slides[(i + 1) % slides.length]); // warm up the one after
+      };
+      // Wait for the photo so the crossfade never shows a blank frame.
+      if (next.complete && next.naturalWidth) swap();
+      else next.addEventListener("load", swap, { once: true });
+    }
+    function schedule() {
+      clearInterval(timer);
+      if (!paused && !document.hidden) timer = setInterval(function () { show(current + 1); }, DELAY);
+    }
+
+    var ctrl = document.createElement("div");
+    ctrl.className = "wwl-slider-ctrl";
+    var pauseBtn = document.createElement("button");
+    pauseBtn.type = "button";
+    pauseBtn.className = "pause";
+    function paintPause() {
+      pauseBtn.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      pauseBtn.innerHTML = '<span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">' +
+        (paused ? '<path d="M3 1.5v9l7.5-4.5z"/>' : '<rect x="2" y="1.5" width="2.8" height="9" rx=".6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx=".6"/>') + "</svg></span>";
+    }
+    pauseBtn.addEventListener("click", function () { paused = !paused; paintPause(); schedule(); });
+    paintPause();
+    ctrl.appendChild(pauseBtn);
+    var dots = slides.map(function (img, k) {
+      var d = document.createElement("button");
+      d.type = "button";
+      d.className = "dot";
+      d.setAttribute("aria-label", "Show photo " + (k + 1) + " of " + slides.length);
+      d.setAttribute("aria-current", k === 0 ? "true" : "false");
+      d.addEventListener("click", function () { show(k); schedule(); });
+      ctrl.appendChild(d);
+      return d;
+    });
+    root.parentNode.appendChild(ctrl);
+
+    // Swipe on touch screens.
+    var startX = null;
+    root.parentNode.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    root.parentNode.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); schedule(); }
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", schedule);
+    // Let the first photo paint, then start its slow zoom.
+    requestAnimationFrame(function () { requestAnimationFrame(function () { slides[0].classList.remove("is-start"); }); });
+    ensureLoaded(slides[1]);
+    schedule();
+  }
+
   // ---------- boot ----------
 
   function boot() {
     initFilters();
+    initHeroSlider();
     var targets = document.querySelectorAll("[data-wwl-render]");
     var include = ["nav"];
     var postSlug = null;

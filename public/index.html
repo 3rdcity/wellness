@@ -35,7 +35,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
   form input{padding:0 14px !important;flex:1 1 0 !important;width:0}
   [style*="height: 680px"],[style*="height: 560px"],[style*="height: 480px"],[style*="height: 460px"],[style*="height: 440px"]{height:360px !important}
 }
-@media (prefers-reduced-motion: reduce){.wwl-track-l,.wwl-track-r{animation:none !important}}
+/* Hero slider: crossfade with a slow zoom */
+.wwl-slides{position:absolute;inset:0;overflow:hidden}
+.wwl-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.03);transition:opacity 1.6s ease-in-out,transform 9s ease-out;will-change:opacity,transform}
+.wwl-slides img.is-active{opacity:1;transform:scale(1.1)}
+.wwl-slides img.is-start{transform:scale(1.03)}
+.wwl-slider-ctrl{position:absolute;right:5%;bottom:14px;z-index:2;display:flex;align-items:center;gap:2px}
+.wwl-slider-ctrl button{width:36px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff}
+.wwl-slider-ctrl .dot::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.45);transition:background .3s,transform .3s}
+.wwl-slider-ctrl .dot[aria-current="true"]::before{background:#fff;transform:scale(1.25)}
+.wwl-slider-ctrl .dot:hover::before{background:rgba(255,255,255,0.8)}
+.wwl-slider-ctrl .pause{margin-right:6px;width:44px}
+.wwl-slider-ctrl .pause span{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center}
+@media (max-width: 640px){.wwl-slider-ctrl{right:50%;transform:translateX(50%);bottom:6px}}
+@media (prefers-reduced-motion: reduce){.wwl-track-l,.wwl-track-r{animation:none !important}.wwl-slides img{transform:none !important;transition:opacity .4s linear}}
 </style>
 </head>
 <body>
@@ -43,7 +56,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #0E7C
 
 <!-- HERO -->
 <header style="position: relative; min-height: 620px; border-radius: 0 0 24px 24px; overflow: hidden; background: #2F3F31; display: flex; flex-direction: column">
-  <img src="images/wwl-337.jpg" alt="Speaker addressing guests at a community session" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block">
+  <div class="wwl-slides" data-wwl-hero-slider aria-roledescription="carousel" aria-label="Photos from our community sessions">
+    <img class="is-active is-start" src="images/wwl-337.jpg" alt="Speaker addressing guests at a community session" fetchpriority="high" style="object-position: 50% 30%">
+    <img data-src="images/wwl-405.jpg" alt="Guests greeting each other at a WWL gathering" aria-hidden="true" style="object-position: 50% 25%">
+    <img data-src="images/wwl-441.jpg" alt="Panel speakers listening from a garden sofa" aria-hidden="true" style="object-position: 50% 35%">
+    <img data-src="images/wwl-164.jpg" alt="Two members hugging at a community event" aria-hidden="true" style="object-position: 50% 30%">
+  </div>
   <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.65) 100%)"></div>
   <nav style="position: relative; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding: 26px 5%">
     <a href="#" aria-label="Wellness Without Limits home" style="display: flex; align-items: center"><img src="images/logo.png" alt="Wellness Without Limits" style="height: 46px; width: auto; display: block"></a>
