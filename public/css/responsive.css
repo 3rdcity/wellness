@@ -1,0 +1,77 @@
+/* Phone and tablet refinements for the public pages.
+ * The pages are styled inline (exported from the design canvas), so these
+ * rules target those inline styles and need !important to win. Desktop
+ * layouts above 960px are untouched. */
+
+/* ---------- tablet ---------- */
+@media (max-width: 960px) {
+  [style*="padding: 120px 24px"], [style*="padding: 110px 24px"] { padding-top: 88px !important; padding-bottom: 88px !important; }
+  [style*="padding: 120px 24px 0"] { padding-bottom: 0 !important; }
+  [style*="gap: 64px"] { gap: 48px !important; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  /* Tighter vertical rhythm between sections */
+  [style*="padding: 120px 24px"], [style*="padding: 110px 24px"],
+  [style*="padding: 96px 24px"], [style*="padding: 80px 24px"] { padding-top: 56px !important; padding-bottom: 64px !important; }
+  [style*="padding: 120px 24px 0"] { padding-bottom: 0 !important; }
+  [style*="padding: 24px 24px 96px"], [style*="padding: 0 24px 120px"], [style*="padding: 20px 0 120px"] { padding-bottom: 64px !important; }
+  [style*="padding: 56px 0;"] { padding: 32px 0 !important; }
+  [style*="padding: 64px 24px 40px"] { padding-top: 48px !important; }
+  [style*="gap: 64px"] { gap: 36px !important; }
+  [style*="gap: 56px"] { gap: 40px !important; }
+  [style*="margin-top: 96px"] { margin-top: 56px !important; }
+  [style*="margin-bottom: 72px"] { margin-bottom: 40px !important; }
+
+  /* Cards: less inner padding so content gets the width */
+  [style*="padding: 44px;"], [style*="padding: 48px;"] { padding: 28px 22px !important; }
+  [style*="padding: 32px;"] { padding: 24px 20px !important; }
+  [style*="padding: 28px 32px"] { padding: 22px !important; }
+
+  /* Headings sized for a narrow screen */
+  [style*="font-size: 64px"] { font-size: 46px !important; }
+  [style*="font-size: 56px"] { font-size: 44px !important; }
+  [style*="font-size: 54px"] { font-size: 42px !important; }
+  [style*="font-size: 38px"] { font-size: 31px !important; }
+  [style*="clamp(44px, 5vw, 70px)"] { font-size: 34px !important; }
+  [style*="clamp(40px, 4.6vw, 64px)"] { font-size: 32px !important; }
+  [style*="clamp(90px, 13vw, 180px)"], [style*="clamp(90px, 12vw, 170px)"] { font-size: 78px !important; }
+  [style*="font-size: 26px; line-height: 1.45"] { font-size: 21px !important; }
+
+  /* Decorative rules that dangle once text wraps */
+  header [style*="height: 1px; background: rgba(255,255,255,0.6)"],
+  header [style*="width: 1px; height: 16px"] { display: none !important; }
+
+  /* Bigger tap areas without changing the look */
+  [data-wwl-nav] { flex-wrap: wrap; justify-content: center; row-gap: 0 !important; }
+  [data-wwl-nav] a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  footer [style*="flex-direction: column; gap: 12px"] { gap: 2px !important; }
+  footer [style*="flex-direction: column; gap: 12px"] > a { padding: 8px 0; }
+  footer [style*="gap: 22px"] > a { padding: 10px 4px; margin: -10px -4px; }
+
+  /* Homepage recipe row: smaller cards so the next one peeks in, with snap scrolling */
+  [data-wwl-render="home-recipes"] {
+    gap: 16px !important;
+    padding: 0 24px 8px !important;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-wwl-render="home-recipes"] > a { flex: 0 0 74vw !important; scroll-snap-align: start; }
+  [data-wwl-render="home-recipes"] > a > img,
+  [data-wwl-render="home-recipes"] > a > div { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; }
+  [data-wwl-render="home-recipes"] [style*="font-size: 48px"] { font-size: 36px !important; }
+
+  /* Recipe tiles and post sidebar */
+  [style*="font-size: 40px; line-height: 0.95"] { font-size: 34px !important; }
+
+  /* Directory cards: room for the text */
+  [data-wwl-render="directory"] > article > div { padding: 22px !important; }
+}
+
+/* Very small phones (iPhone SE and similar) */
+@media (max-width: 400px) {
+  nav > div:nth-child(2) { padding: 12px 14px !important; gap: 10px !important; font-size: 13.5px !important; }
+  [style*="font-size: 64px"] { font-size: 40px !important; }
+}
