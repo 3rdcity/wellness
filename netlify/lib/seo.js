@@ -15,7 +15,7 @@ export const DEFAULT_SEO = {
   discourage_indexing: false,
   pages: {
     home: { title: "Because healing belongs to everyone", description: "", image: "", noindex: false },
-    about: { title: "About", description: "A movement grounded in compassion, honesty and accessibility. Wellness for every person, at every stage.", image: "/images/wwl-298.jpg", noindex: false },
+    about: { title: "About", description: "A movement grounded in compassion, honesty and accessibility. Wellness for every person, at every stage.", image: "/images/wwl-conversation.jpg", noindex: false },
     recipes: { title: "Recipes", description: "Nutrition basics and affordable ideas for everyday fuel. No fads, no shame, just food that works for real life.", image: "/images/recipe-beef-salad.jpg", noindex: false },
     contact: { title: "Contact", description: "Questions, partnerships or a story you want to share. We'd love to hear from you.", image: "", noindex: false },
     directory: { title: "Directory", description: "Find people, groups and services in the Wellness Without Limits community.", image: "/images/wwl-405.jpg", noindex: true },

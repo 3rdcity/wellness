@@ -358,7 +358,7 @@
     });
   }
 
-  var BUNDLED = ["wwl-337.jpg", "wwl-298.jpg", "wwl-163.jpg", "wwl-234.jpg", "wwl-9.jpg", "wwl-164.jpg", "wwl-405.jpg", "wwl-441.jpg", "wwl-490.jpg",
+  var BUNDLED = ["wwl-337.jpg", "wwl-handwashing.jpg", "wwl-conversation.jpg", "wwl-panel-speaker.jpg", "wwl-listening.jpg", "wwl-table-setting.jpg", "wwl-490.jpg", "wwl-298.jpg", "wwl-163.jpg", "wwl-234.jpg", "wwl-9.jpg", "wwl-164.jpg", "wwl-405.jpg", "wwl-441.jpg", "wwl-490.jpg",
     "article-fitness.jpg", "article-health.jpg", "news-energy.jpg", "news-sleep.jpg", "news-strength.jpg",
     "recipe-beef-salad.jpg", "recipe-chop.jpg", "recipe-oat-cookies.jpg"].map(function (f) { return "/images/" + f; });
 
