@@ -36,7 +36,3 @@ Netlify-only (Functions + Blobs) was chosen with Miguel on 2026-11-30, since the
 - The Directory page (`directory.html`) was rebuilt from the site's patterns since the original design wasn't in the export. Its copy and layout should be checked against the original design. It's hidden from the menu until switched on in Admin → Navigation
 - recipes.html and every recipe-*.html page still have a "Share a recipe / Submit a recipe" band pointing to contact.html, though recipes were removed as a contact topic. Owner hasn't decided whether to keep it
 - Image files `news-sleep.jpg` and `news-strength.jpg` have misleading names (see content/posts.json for which article uses which)
-
-## Other apps in this repo
-
-- `sendme/` is a separate project: the SendMe airtime / ZESA mobile web app, deployed as its own Netlify site (base directory `sendme`). It shares nothing with the WWL site. See `sendme/README.md`.
